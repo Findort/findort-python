@@ -1,0 +1,72 @@
+# Publishes to PyPI when a tag v<version> is pushed, e.g. v1.0.2.
+# The tag must match "version" in pyproject.toml and __version__ in findort/__init__.py.
+# Authentication: PyPI trusted publishing (OIDC), no token. On pypi.org the project "findort"
+# trusts owner Findort, repository findort-python, workflow release.yml, environment pypi.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Version matches the tag
+        run: python scripts/check_version.py "$GITHUB_REF_NAME"
+      - run: python -m unittest discover -s tests
+      - run: pip install build twine
+      - run: python -m build && twine check --strict dist/*
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write   # trusted publishing and attestations
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    name: GitHub Release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with:
+          name: dist
+          path: dist/
+      - name: GitHub Release
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "See CHANGELOG.md" > notes.md
+          prerelease=""; [[ "$version" =~ (a|b|rc)[0-9]+$ ]] && prerelease="--prerelease"
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag $prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
