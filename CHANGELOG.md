@@ -6,6 +6,12 @@ All notable changes to this package. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-01
+
+### Fixed
+- The default address of the API is `https://api.findort.ch` (was `https://api.findort.com`, a
+  domain Findort does not use). Links in the docs and package metadata point to findort.ch.
+
 ## [1.0.1] - 2026-12-01
 
 ### Changed
@@ -17,6 +23,7 @@ All notable changes to this package. The format follows
 ### Added
 - `Findort` client with `search`, `geocode` and `reverse`, results as `Place` and `Location`.
 
-[Unreleased]: https://github.com/Findort/findort-python/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/Findort/findort-python/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/Findort/findort-python/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Findort/findort-python/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Findort/findort-python/releases/tag/v1.0.0
