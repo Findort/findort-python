@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "findort"
-version = "1.0.1"
+version = "1.0.2"
 description = "Geocoding and address search on OpenStreetMap. Tiny client for the Findort API."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -23,8 +23,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://findort.com"
-Documentation = "https://findort.com"
+Homepage = "https://findort.ch"
+Documentation = "https://findort.ch"
 Source = "https://github.com/Findort/findort-python"
 Issues = "https://github.com/Findort/findort-python/issues"
 Changelog = "https://github.com/Findort/findort-python/blob/main/CHANGELOG.md"

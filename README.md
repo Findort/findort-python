@@ -5,13 +5,13 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Findort/findort-python/blob/main/LICENSE)
 
 Geocoding and address search on OpenStreetMap: a tiny Python client for the
-[Findort](https://findort.com) API. Python 3.9 or newer, standard library only.
+[Findort](https://findort.ch) API. Python 3.9 or newer, standard library only.
 
-> **Deutsch:** Offizielle Python-Library für die [Findort](https://findort.com)-API: Adressen
+> **Deutsch:** Offizielle Python-Library für die [Findort](https://findort.ch)-API: Adressen
 > und Orte suchen und Koordinaten auflösen. Die Dokumentation auf Deutsch steht auf
-> [findort.com](https://findort.com).
+> [findort.ch](https://findort.ch).
 
-You need a secret API key (`sk_…`) from [findort.com](https://findort.com). Keep it on the server.
+You need a secret API key (`sk_…`) from [findort.ch](https://findort.ch). Keep it on the server.
 
 ## Install
 
@@ -43,7 +43,7 @@ except FindortError as e:
 
 | Option | Default | |
 |---|---|---|
-| `base_url` | `https://api.findort.com` | |
+| `base_url` | `https://api.findort.ch` | |
 | `lang` | none | language of results: `de`, `fr`, `it`, `en` |
 | `country` | none | `"ch"` or `["ch", "li"]` |
 | `timeout` | `8.0` | seconds |
@@ -73,7 +73,7 @@ python -m unittest discover -s tests
 pipx run ruff check .
 ```
 
-Live against a server: `FINDORT_BASE_URL=https://api.findort.com FINDORT_KEY=sk_… python -m unittest discover -s tests`.
+Live against a server: `FINDORT_BASE_URL=https://api.findort.ch FINDORT_KEY=sk_… python -m unittest discover -s tests`.
 
 Issues and pull requests are welcome here. Releases: see
 [CHANGELOG.md](https://github.com/Findort/findort-python/blob/main/CHANGELOG.md).

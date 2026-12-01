@@ -18,9 +18,9 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Optional, Sequence, Tuple, Union
 
 __all__ = ["Findort", "Place", "Location", "FindortError", "DEFAULT_BASE_URL"]
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
-DEFAULT_BASE_URL = "https://api.findort.com"
+DEFAULT_BASE_URL = "https://api.findort.ch"
 
 Transport = Callable[[str, dict], Tuple[int, bytes]]
 
