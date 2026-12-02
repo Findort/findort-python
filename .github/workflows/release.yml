@@ -1,4 +1,4 @@
-# Publishes to PyPI when a tag v<version> is pushed, e.g. v1.0.2.
+# Publishes to PyPI when a tag v<version> is pushed, e.g. v1.0.0.
 # The tag must match "version" in pyproject.toml and __version__ in findort/__init__.py.
 # Authentication: PyPI trusted publishing (OIDC), no token. On pypi.org the project "findort"
 # trusts owner Findort, repository findort-python, workflow release.yml, environment pypi.
