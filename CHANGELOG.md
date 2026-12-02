@@ -6,6 +6,8 @@ All notable changes to this package. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 - `min_length` option (constructor or per call): `search` and `geocode` return `[]` without a
   request for queries shorter than that. Off by default.
@@ -20,5 +22,6 @@ First release.
 - Timeouts are reported as `FindortError` with code `timeout`, network failures as `network_error`.
 - The client never follows redirects (`redirect_refused`), so the key cannot travel to another address.
 
-[Unreleased]: https://github.com/Findort/findort-python/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Findort/findort-python/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Findort/findort-python/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Findort/findort-python/releases/tag/v1.0.0

@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Optional, Sequence, Tuple, Union
 
 __all__ = ["Findort", "Place", "Location", "FindortError", "DEFAULT_BASE_URL"]
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 DEFAULT_BASE_URL = "https://api.findort.ch"
 
