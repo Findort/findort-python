@@ -6,6 +6,10 @@ All notable changes to this package. The format follows
 
 ## [Unreleased]
 
+### Added
+- `min_length` option (constructor or per call): `search` and `geocode` return `[]` without a
+  request for queries shorter than that. Off by default.
+
 ## [1.0.0] - 2026-12-02
 
 First release.

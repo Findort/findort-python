@@ -114,6 +114,7 @@ class Findort:
         lang: Optional[str] = None,
         country: Union[str, Sequence[str], None] = None,
         timeout: float = 8.0,
+        min_length: int = 0,
         transport: Optional[Transport] = None,
     ):
         self.key = key
@@ -121,6 +122,7 @@ class Findort:
         self.lang = lang
         self.country = country
         self.timeout = timeout
+        self.min_length = min_length
         self._transport = transport or self._urllib
 
     def search(
@@ -133,8 +135,14 @@ class Findort:
         near: Optional[Tuple[float, float]] = None,
         bbox: Optional[Sequence[float]] = None,
         types: Union[str, Iterable[str], None] = None,
+        min_length: Optional[int] = None,
     ) -> list[Place]:
-        """Search places by text. ``near`` is ``(lat, lon)``, ``bbox`` ``(minLon, minLat, maxLon, maxLat)``."""
+        """Search places by text. ``near`` is ``(lat, lon)``, ``bbox`` ``(minLon, minLat, maxLon, maxLat)``.
+
+        Queries shorter than ``min_length`` characters (stripped) return ``[]`` without a request.
+        """
+        if len(q.strip()) < max(1, self.min_length if min_length is None else min_length):
+            return []
         return self._get("/v1/search", {
             "q": q, "limit": limit, "lang": lang or self.lang, "country": country or self.country,
             "near": near, "bbox": bbox, "types": list(types) if types and not isinstance(types, str) else types,
