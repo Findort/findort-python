@@ -35,6 +35,17 @@ class FindortTest(unittest.TestCase):
         self.assertEqual(q["limit"], ["1"])
         self.assertEqual(seen[0][1]["Authorization"], "Bearer sk_x")
 
+    def test_min_length(self):
+        seen = []
+        o = Findort(min_length=3, transport=fake(200, {"results": [RESULT]}, seen))
+        self.assertEqual(o.search("Be "), [])
+        self.assertIsNone(o.geocode("  "))
+        self.assertEqual(seen, [])
+        self.assertEqual(len(o.search("Bär")), 1)
+        self.assertEqual(len(o.search("Au", min_length=1)), 1)
+        self.assertNotIn("min_length", parse_qs(urlparse(seen[1][0]).query))
+        self.assertEqual(len(seen), 2)
+
     def test_error(self):
         o = Findort(transport=fake(403, {"error": {"code": "origin_not_allowed", "message": "no"}}, []))
         with self.assertRaises(FindortError) as ctx:

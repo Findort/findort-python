@@ -47,11 +47,15 @@ except FindortError as e:
 | `lang` | none | language of results: `de`, `fr`, `it`, `en` |
 | `country` | none | `"ch"` or `["ch", "li"]` |
 | `timeout` | `8.0` | seconds |
+| `min_length` | `0` (off) | `search` and `geocode` return `[]` without a request for shorter queries, e.g. `3` when you proxy search as you type |
 | `transport` | urllib | `(url, headers) -> (status, body_bytes)`, e.g. for tests |
 
 Per call: `limit`, `lang`, `country`, `near` (`(lat, lon)`), `bbox`
-(`(minLon, minLat, maxLon, maxLat)`), `types` (search) and `limit`, `lang`, `radius` (km),
+(`(minLon, minLat, maxLon, maxLat)`), `types`, `min_length` (search) and `limit`, `lang`, `radius` (km),
 `types` (reverse).
+
+For search as you type, debounce in the browser (wait about 200 ms after the last keystroke)
+and set `min_length=3`: one or two letters cost a request each and rarely find the right place.
 
 ### Results
 
