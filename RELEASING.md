@@ -7,7 +7,7 @@
 
    ```bash
    git checkout main && git pull
-   git tag v1.0.2 && git push origin v1.0.2
+   git tag v1.0.0 && git push origin v1.0.0
    ```
 
 3. The workflow **Release** checks that the tag matches the version, runs the tests, builds
